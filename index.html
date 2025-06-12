@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our 1st Monthsary</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { primary: "#ff6b81", secondary: "#f8a5c2" },
+            borderRadius: {
+              none: "0px",
+              sm: "4px",
+              DEFAULT: "8px",
+              md: "12px",
+              lg: "16px",
+              xl: "20px",
+              "2xl": "24px",
+              "3xl": "32px",
+              full: "9999px",
+              button: "8px",
+            },
+          },
+        },
+      };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.6.0/remixicon.min.css"
+    />
+    <style>
+      :where([class^="ri-"])::before { content: "\f3c2"; }
+    body {
+        font-family: 'Dancing Script', cursive;
+        overflow-x: hidden;
+        background: linear-gradient(to bottom right, #ffffff, #ffbcd3, #ffaccd);
+}
+      .heart {
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff6b81;
+      transform: rotate(45deg);
+      animation: heartFloat 15s linear infinite;
+      opacity: 0;
+      }
+      .heart::before,
+      .heart::after {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background-color: #ff6b81;
+      border-radius: 50%;
+      }
+      .heart::before {
+      top: -10px;
+      left: 0;
+      }
+      .heart::after {
+      top: 0;
+      left: -10px;
+      }
+      @keyframes heartFloat {
+      0% {
+      transform: rotate(45deg) translate(0, 0);
+      opacity: 0;
+      }
+      10% {
+      opacity: 0.8;
+      }
+      90% {
+      opacity: 0.2;
+      }
+      100% {
+      transform: rotate(45deg) translate(var(--translate-x), -100vh);
+      opacity: 0;
+      }
+      }
+      .flip-card {
+      perspective: 1000px;
+      cursor: pointer;
+      }
+      .flip-card-inner {
+      transition: transform 0.8s;
+      transform-style: preserve-3d;
+      }
+      .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+      }
+      .flip-card-front, .flip-card-back {
+      backface-visibility: hidden;
+      }
+      .flip-card-front {
+      transform: rotateY(180deg);
+      }
+    </style>
+  </head>
+  <body class="min-h-screen flex flex-col items-center justify-center">
+    <div
+      id="hearts-container"
+      class="fixed top-0 left-0 w-full h-full pointer-events-none z-0"
+    ></div>
+    <div
+      class="z-10 flex flex-col items-center justify-center w-full max-w-6xl px-4 py-12"
+    >
+      <h1
+        class="text-6xl md:text-7xl font-['Pacifico'] text-primary mb-8 text-center"
+      >
+        Our 1st Monthsary
+      </h1>
+      <p class="text-2xl md:text-3xl text-gray-700 mb-12 text-center max-w-2xl">
+        Celebrating one month of love, laughter, and beautiful memories together
+      </p>
+      <div
+        class="flex flex-col md:flex-row gap-8 justify-center items-center mb-16"
+      >
+        <div class="flip-card w-64 h-96 relative">
+          <div class="flip-card-inner w-full h-full relative">
+            <div
+              class="flip-card-back absolute w-full h-full rounded-lg shadow-lg bg-gradient-to-br from-primary to-secondary flex items-center justify-center"
+            >
+              <div class="text-white text-center p-6">
+                <i class="ri-heart-fill ri-3x mb-4"></i>
+                <p class="text-2xl">Our First Date</p>
+                <p class="text-lg mt-2">Click to reveal</p>
+              </div>
+            </div>
+            <div
+              class="flip-card-front absolute w-full h-full rounded-lg shadow-lg overflow-hidden"
+            >
+              <img
+                src="pic1.jpg"
+                alt="Our First Date"
+                class="w-full h-full object-cover object-top"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white p-3"
+              >
+                <p class="text-xl">Our magical first date</p>
+                <p class="text-sm">May 14, 2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card w-64 h-96 relative">
+          <div class="flip-card-inner w-full h-full relative">
+            <div
+              class="flip-card-back absolute w-full h-full rounded-lg shadow-lg bg-gradient-to-br from-secondary to-primary flex items-center justify-center"
+            >
+              <div class="text-white text-center p-6">
+                <i class="ri-heart-3-fill ri-3x mb-4"></i>
+                <p class="text-2xl">Playground Date</p>
+                <p class="text-lg mt-2">Click to reveal</p>
+              </div>
+            </div>
+            <div
+              class="flip-card-front absolute w-full h-full rounded-lg shadow-lg overflow-hidden"
+            >
+              <img
+                src="pic2.png"
+                alt="Beach Sunset"
+                class="w-full h-full object-cover object-top"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white p-3"
+              >
+                <p class="text-xl">Happy Day</p>
+                <p class="text-sm">May 25, 2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="flip-card w-64 h-96 relative">
+          <div class="flip-card-inner w-full h-full relative">
+            <div
+              class="flip-card-back absolute w-full h-full rounded-lg shadow-lg bg-gradient-to-br from-pink-300 to-primary flex items-center justify-center"
+            >
+              <div class="text-white text-center p-6">
+                <i class="ri-heart-2-fill ri-3x mb-4"></i>
+                <p class="text-2xl">School Day</p>
+                <p class="text-lg mt-2">Click to reveal</p>
+              </div>
+            </div>
+            <div
+              class="flip-card-front absolute w-full h-full rounded-lg shadow-lg overflow-hidden"
+            >
+              <img
+                src="pic3.jpg"
+                alt="Picnic Day"
+                class="w-full h-full object-cover object-top"
+              />
+              <div
+                class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-50 text-white p-3"
+              >
+                <p class="text-xl">Our School Day</p>
+
+                <p class="text-sm">May 28, 2025</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="text-2xl text-gray-700 mb-6 text-center max-w-2xl italic">
+        "It feels like just yesterday — May 19, 2025 — when we officially became "us." And now, one month has passed, and every moment has been nothing short of magical.
+
+I love you so much. Words will never be enough to describe how happy and thankful I am to have you in my life. You mean the <span style="color: rgb(255, 0, 43);">world</span> to me.
+
+I hope we continue to grow together and share many more months full of love, laughter, and memories. Here's to us and to forever Iloveyou.<br>
+
+Always yours, <span style="color: rgb(249, 89, 115);">Billy</span>"
+      </p>
+      <div class="text-center">
+        <p class="text-xl text-gray-600 mb-2">Today marks:</p>
+        <div class="text-3xl text-primary font-bold">1 Month</div>
+        <div class="text-xl text-gray-600">30 Days of Love</div>
+      </div>
+    </div>
+    <audio id="background-music" loop autoplay>
+      <source src="That's What I Like - Bruno Mars.mp3" type="audio/mpeg" />
+    </audio>
+    <script id="heart-animation">
+      document.addEventListener("DOMContentLoaded", function () {
+        const container = document.getElementById("hearts-container");
+        function createHeart() {
+          const heart = document.createElement("div");
+          heart.classList.add("heart");
+          // Random size
+          const size = Math.random() * 15 + 10;
+          heart.style.width = `${size}px`;
+          heart.style.height = `${size}px`;
+          // Random position
+          const startPos = Math.random() * 100;
+          heart.style.left = `${startPos}%`;
+          heart.style.bottom = "-20px";
+          // Random color
+          const hue = Math.random() * 20 + 340; // Red to pink range
+          const saturation = Math.random() * 30 + 70;
+          const lightness = Math.random() * 20 + 70;
+          const color = `hsl(${hue}, ${saturation}%, ${lightness}%)`;
+          heart.style.backgroundColor = color;
+          // Set pseudo-elements color
+          heart.style.setProperty("--heart-color", color);
+          // Random animation duration
+          const duration = Math.random() * 10 + 10;
+          heart.style.animationDuration = `${duration}s`;
+          // Random horizontal movement
+          const translateX = (Math.random() - 0.5) * 200;
+          heart.style.setProperty("--translate-x", `${translateX}px`);
+          // Add to container and remove after animation
+          container.appendChild(heart);
+          setTimeout(() => {
+            heart.remove();
+          }, duration * 1000);
+        }
+        // Create hearts at intervals
+        setInterval(createHeart, 300);
+        // Create initial hearts
+        for (let i = 0; i < 20; i++) {
+          setTimeout(createHeart, i * 150);
+        }
+      });
+    </script>
+    <script id="flip-card-interaction">
+      document.addEventListener("DOMContentLoaded", function () {
+        const flipCards = document.querySelectorAll(".flip-card");
+        const audio = document.getElementById("background-music");
+        audio.volume = 0.7;
+        flipCards.forEach((card, index) => {
+          card.addEventListener("click", function () {
+            this.classList.toggle("flipped");
+            if (index === 0 && !this.classList.contains("played-music")) {
+              audio.play().catch((e) => console.log("Audio playback failed:", e));
+              this.classList.add("played-music");
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
